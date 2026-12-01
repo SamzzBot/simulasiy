@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi Ujian Pancasila</title>
+<meta name="description" content="Latihan 30 soal Pancasila, ideologi, dan peraturan perundang-undangan lengkap dengan pembahasan.">
+<meta name="theme-color" content="#b3121f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='16' fill='%23c8102e'/><rect y='16' width='32' height='16' fill='%23ffffff'/></svg>">
+<style>
+:root{--bg:#f6f1e8;--card:#fffdf9;--ink:#1d1a17;--muted:#6f665c;--line:#e4dacb;--red:#b3121f;--red-soft:#fbe9ea;--green:#13734a;--green-soft:#e4f4ec;--gold:#b9861f;--gold-soft:#fbf1da}
+[data-theme="dark"]{--bg:#141211;--card:#1f1c1a;--ink:#f2ece4;--muted:#a79d92;--line:#37312c;--red:#e5545f;--red-soft:#3a1d20;--green:#4fc58c;--green-soft:#17301f;--gold:#e0b04e;--gold-soft:#332a15}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+header::before{content:"";display:block;height:5px;background:linear-gradient(var(--red),var(--red))}
+.bar{max-width:760px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;margin-right:auto;background:none;border:0;text-align:left}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:.85rem;white-space:nowrap}
+.progress{height:4px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+main{max-width:760px;margin:auto;padding:22px 16px 60px}
+h1{font-family:Georgia,serif;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.15;margin:12px 0 10px}
+h1 em{color:var(--red);font-style:normal}
+h2{font-family:Georgia,serif;margin-bottom:6px}
+.lead{color:var(--muted);margin-bottom:22px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mode{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;text-align:left;transition:.15s}
+.mode:hover{border-color:var(--red);transform:translateY(-2px)}
+.mode b{display:block;font-size:1.15rem;margin:8px 0 4px}
+.mode span{color:var(--muted);font-size:.93rem}
+.mode .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--red);color:#fff;font-weight:800}
+.opts-row{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0}
+.opts-row label{display:flex;gap:8px;align-items:center;font-size:.93rem;cursor:pointer}
+input{accent-color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.qno{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.qtext{font-size:1.07rem;font-weight:600;margin-bottom:14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:11px 13px;margin-top:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:not(:disabled):hover{border-color:var(--red)}
+.opt:disabled{cursor:default}
+.opt .key{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:.85rem}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt.sel{border-color:var(--red);background:var(--red-soft)}
+.opt.sel .key{background:var(--red);border-color:var(--red);color:#fff}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.ok .key{background:var(--green);border-color:var(--green);color:#fff}
+.opt.no{border-color:var(--red);background:var(--red-soft)}
+.opt.no .key{background:var(--red);border-color:var(--red);color:#fff}
+.why{margin-top:14px;border-left:4px solid var(--green);background:var(--green-soft);border-radius:0 12px 12px 0;padding:12px 14px;font-size:.95rem}
+.why.bad{border-color:var(--red);background:var(--red-soft)}
+.why strong{display:block;margin-bottom:3px}
+.warn{margin-top:8px;background:var(--gold-soft);border-radius:10px;padding:9px 12px;font-size:.88rem}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-bottom:18px}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 18px;font-weight:700}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.block{display:block;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:7px}
+.dot{height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:.85rem}
+.dot.ok{background:var(--green-soft);border-color:var(--green)}
+.dot.no{background:var(--red-soft);border-color:var(--red)}
+.dot.cur{outline:3px solid var(--gold)}
+.score{text-align:center}
+.ring{--p:0;width:160px;height:160px;border-radius:50%;margin:6px auto 14px;display:grid;place-items:center;background:conic-gradient(var(--red) calc(var(--p)*1%),var(--line) 0)}
+.ring div{width:128px;height:128px;border-radius:50%;background:var(--card);display:grid;place-content:center}
+.ring b{font-size:2.6rem;line-height:1;font-family:Georgia,serif}
+.ring small{color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.missed{outline:2px solid var(--gold)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <button class="brand" id="home">Simulasi Pancasila</button>
+    <span class="chip" id="status" hidden></span>
+    <button class="chip" id="theme" aria-label="Ganti tema">Gelap / Terang</button>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
+</header>
+<main id="app"></main>
+
+<script>
+// [soal, [opsi a-e], indeks jawaban benar, pembahasan, catatan opsional]
+const BANK = [
+["Ideologi berasal dari kata idea yang berarti gagasan, konsep, pengertian dasar, cita-cita. Adapun logos berarti…",["Ilmu","Dasar","Negara","Keyakinan","Pengetahuan"],0,"Logos (Yunani) berarti ilmu. Jadi ideologi secara harfiah adalah ilmu tentang gagasan atau ide."],
+["Salah satu fungsi ideologi adalah menjadi kekuatan yang mampu memberi semangat dan motivasi individu, masyarakat, dan bangsa untuk…",["Mencapai tujuan","Kehidupan yang sejahtera","Mencapai ketertiban masyarakat","Berpikir, melangkah, dan bertindak","Memajukan bangsa serta mencapai tujuan nasional"],0,"Rumusan fungsi ideologi yang umum dipakai: kekuatan yang menyemangati dan mendorong untuk menjalankan kegiatan serta mencapai tujuan.","Opsi D dan E terdengar mirip. Cocokkan dengan buku paket atau catatan guru."],
+["Ideologi yang selalu aktual serta membutuhkan adanya dialog terus-menerus antara nilai-nilai yang terkandung di dalamnya dengan realita pada masyarakat merupakan ideologi…",["Liberal","Terbuka","Tertutup","Komunis","Pragmatis"],1,"Ideologi terbuka mampu berdialog dengan perkembangan zaman tanpa mengubah nilai dasarnya."],
+["Pandangan hidup bangsa dan ideologi bagi negara Indonesia adalah…",["Pancasila","Ketetapan MPR","Burung Garuda","UUD NRI Tahun 1945","Kebudayaan nasional bangsa Indonesia"],0,"Pancasila berkedudukan sebagai pandangan hidup bangsa sekaligus ideologi negara."],
+["Pancasila sarat dengan jiwa dan semangat perjuangan bangsa untuk mewujudkan negara yang merdeka, bersatu, berdaulat, adil, dan makmur. Oleh karena itu, Pancasila sebagai ideologi nasional bangsa Indonesia adalah ideologi…",["Terbuka","Tertutup","Dinamis","Reformis","Perjuangan"],4,"Kata kuncinya ‘jiwa dan semangat perjuangan’. Karena lahir dari perjuangan, Pancasila disebut ideologi perjuangan."],
+["Pancasila sebagai ideologi terbuka mengandung beberapa nilai. Berikut ini yang bukan nilai-nilai tersebut adalah nilai…",["Dasar","Praksis","Reformis","Ketuhanan","Instrumental"],2,"Tiga nilai ideologi terbuka: nilai dasar, nilai instrumental, dan nilai praksis. ‘Reformis’ bukan salah satunya.","Soal ini ambigu: ‘Ketuhanan’ juga tidak termasuk tiga kategori itu, tetapi Ketuhanan adalah isi dari nilai dasar. Jadi C paling tepat."],
+["Contoh perwujudan Pancasila dalam bidang politik terlihat dari sistem demokrasi, yaitu demokrasi…",["Terpimpin","Pancasila","Langsung","Parlementer","Tidak langsung"],1,"Indonesia menganut Demokrasi Pancasila, yaitu demokrasi yang dijiwai sila-sila Pancasila."],
+["Perwujudan nilai-nilai Pancasila di bidang pertahanan dan keamanan terlihat antara lain pada Pasal 27 Ayat (3) UUD NRI Tahun 1945 yang menyatakan bahwa setiap warga negara berhak dan wajib ikut serta dalam upaya…",["Pembelaan negara","Melestarikan budaya","Menjaga keamanan dan ketertiban","Menyejahterakan bangsa Indonesia","Mewujudkan cita-cita Indonesia yang adil dan makmur"],0,"Pasal 27 ayat (3) mengatur hak dan kewajiban warga negara dalam upaya pembelaan negara."],
+["Salah satu ciri ideologi tertutup adalah keberagaman cara pandang dan kebudayaan dalam masyarakat dikurangi bahkan dihilangkan. Agama-agama yang ada dibatasi. Oleh karena itu, ideologi tertutup biasanya bersifat…",["Kaku","Otoriter","Totaliter","Kapitalis","Nasionalis"],2,"Totaliter berarti menguasai seluruh bidang kehidupan, termasuk cara pandang, budaya, dan agama."],
+["Pancasila tercermin dan terkandung dalam Pembukaan UUD NRI Tahun 1945. Cita-cita bangsa Indonesia, yaitu negara yang merdeka, bersatu, berdaulat, adil, dan makmur, terdapat pada alinea…",["Pertama","Kedua","Ketiga","Keempat","Kelima"],1,"Alinea kedua memuat cita-cita kemerdekaan. Pembukaan UUD 1945 hanya punya empat alinea."],
+["Pembentukan peraturan perundang-undangan merupakan sebuah tuntutan atas asas…",["Legalitas","Diskresi","Yurisdiksi","Profesionalitas","Proporsionalitas"],0,"Asas legalitas: setiap tindakan penyelenggara negara harus berdasarkan hukum, sehingga peraturan perlu dibentuk."],
+["Berikut yang termasuk sifat peraturan perundang-undangan adalah…",["Tertulis dan mengikat secara umum","Tertulis dan berlaku tanpa batas waktu","Tertulis dan dapat ditetapkan oleh pihak berwenang","Tidak tertulis dan ditetapkan oleh pihak berwenang","Tidak mengikat dan ditetapkan oleh pihak berwenang"],0,"Menurut UU No. 12 Tahun 2011, peraturan perundang-undangan adalah peraturan tertulis yang memuat norma hukum yang mengikat secara umum."],
+["Peraturan yang ditetapkan dalam hal ihwal kegentingan yang memaksa adalah…",["Perpu","Perpres","Pergub","Keppres","Perda"],0,"Pasal 22 ayat (1) UUD 1945: dalam hal ihwal kegentingan yang memaksa, Presiden berhak menetapkan Perpu."],
+["Peraturan Pemerintah (PP) sebagai salah satu bagian dari peraturan perundang-undangan ditetapkan oleh…",["Gubernur","Presiden RI","DPR","DPRD","MPR"],1,"Pasal 5 ayat (2) UUD 1945: Presiden menetapkan PP untuk menjalankan undang-undang."],
+["Proses perumusan UUD NRI Tahun 1945 melewati proses yang panjang. Perumusan UUD untuk negara Indonesia dilakukan sebelum Indonesia merdeka oleh…",["PPKI","BPUPK","Panitia Sembilan","Soekarno dan Hatta","Dokuritsu Junbi Inkai"],1,"BPUPK merumuskan rancangan UUD. PPKI (Dokuritsu Junbi Inkai) mengesahkannya pada 18 Agustus 1945."],
+["Berikut yang merupakan pandangan hidup dan berfungsi sebagai ideologi bagi negara Indonesia adalah…",["Pancasila","TAP MPR","Norma dan nilai","Undang-undang","UUD NRI Tahun 1945"],0,"Pancasila adalah pandangan hidup bangsa dan ideologi negara."],
+["Dalam sistem hukum nasional, semua peraturan perundang-undangan yang berlaku tidak boleh bertentangan dengan nilai-nilai…",["Agama","Norma","Budaya","Pancasila","Kebudayaan Indonesia"],3,"Pancasila adalah sumber dari segala sumber hukum negara, jadi semua peraturan harus selaras dengannya."],
+["Salsa merupakan siswa kelas 11 SMK. Setiap hari Rabu selepas pulang sekolah, Salsa mengikuti ekstrakurikuler tari saman bersama teman-temannya. Sikap Salsa merupakan salah satu contoh perwujudan nilai Pancasila di bidang…",["Politik","Hukum","Ekonomi","Sosial-budaya","Pertahanan dan keamanan"],3,"Melestarikan tari daerah termasuk perwujudan nilai Pancasila di bidang sosial-budaya."],
+["Pembentukan peraturan perundang-undangan harus memperhatikan hukum dasar agar tidak bertentangan dengannya. Hukum dasar yang dimaksud adalah…",["Pancasila","Adat istiadat","Norma masyarakat","Bhinneka Tunggal Ika","UUD NRI Tahun 1945"],4,"UUD NRI 1945 adalah hukum dasar. Pancasila disebut sumber dari segala sumber hukum."],
+["Pembukaan UUD NRI Tahun 1945 merupakan norma dasar yang dijadikan tertib hukum tertinggi dan sebagai sumber hukum positif sehingga memiliki kedudukan sebagai…",["Hukum dasar","Hukum tertulis","Hukum tertinggi","Hukum dasar tertulis","Staatsfundamentalnorm"],4,"Staatsfundamentalnorm berarti norma fundamental negara, yaitu dasar bagi seluruh tertib hukum."],
+["Pembentukan peraturan perundang-undangan merupakan sebuah tuntutan atas asas…",["Legalitas","Diskresi","Yurisdiksi","Profesionalitas","Proporsionalitas"],0,"Sama dengan nomor 11: asas legalitas menuntut adanya dasar hukum."],
+["Pancasila sebagai salah satu ideologi memuat unsur yang selalu menuntut keterlibatan optimal atas dasar loyalitas dari para subjek pendukungnya. Dengan begitu, Pancasila memuat unsur esensial, yaitu…",["Mitos","Loyalitas","Keyakinan","Pedoman bagi masyarakat","Tersusun secara sistematis"],1,"Tiga unsur esensial ideologi: keyakinan, mitos, dan loyalitas. Tuntutan keterlibatan optimal adalah unsur loyalitas."],
+["Ideologi yang dasarnya dari konsensus masyarakat, tidak diciptakan oleh negara, melainkan ditemukan dalam masyarakatnya sendiri merupakan ideologi…",["Terbuka","Tertutup","Liberalisme","Kapitalisme","Nasionalisme"],0,"Ideologi terbuka digali dari masyarakat sendiri dan disepakati bersama."],
+["Salah satu ciri khas ideologi terbuka ialah nilai-nilai dan cita-citanya tidak dipaksakan dari luar, melainkan berasal dari…",["Ideologi bangsa lain","Nilai-nilai yang diwariskan oleh penjajah","Kekayaan rohani, moral, dan budaya masyarakatnya sendiri","Keputusan dan hasil diskusi para elite negara serta kelompok-kelompok kepentingan","Nilai-nilai yang berasal dari luar dan dipaksakan sesuai kepribadian bangsa sendiri"],2,"Nilai ideologi terbuka digali dari kekayaan rohani, moral, dan budaya masyarakat itu sendiri."],
+["Salah satu ciri ideologi tertutup adalah keberagaman cara pandang dan kebudayaan dalam masyarakat dikurangi bahkan dihilangkan. Agama-agama yang ada dibatasi. Oleh karena itu, ideologi tertutup biasanya bersifat…",["Kaku","Otoriter","Totaliter","Kapitalis","Nasionalis"],2,"Sama dengan nomor 9: ideologi tertutup bersifat totaliter karena mengatur seluruh sisi kehidupan."],
+["Pancasila sebagai ideologi terbuka memuat nilai yang sesungguhnya kita laksanakan dalam kenyataan. Nilai ini merupakan batu ujian apakah nilai dasar dan nilai instrumental benar-benar hidup dalam masyarakat. Nilai tersebut adalah nilai…",["Dasar","Norma","Praksis","Instrumental","Fundamental"],2,"Nilai praksis adalah pengamalan nyata dalam kehidupan sehari-hari."],
+["Kedudukan Pancasila dalam sistem hukum nasional sebagai sumber dari segala sumber hukum merupakan perwujudan nilai Pancasila pada bidang…",["Sosial","Politik","Budaya","Ekonomi","Pertahanan dan keamanan"],1,"Pembentukan dan arah hukum negara merupakan bagian dari politik hukum, sehingga masuk bidang politik.","Opsi ‘hukum’ tidak tersedia di soal. Politik adalah pilihan terdekat."],
+["Mengembangkan nilai-nilai persamaan status sosial dan menghalangi berkembangnya nilai-nilai feodalisme merupakan salah satu contoh perwujudan nilai-nilai Pancasila di bidang…",["Politik","Hukum","Ekonomi","Sosial-budaya","Pertahanan dan keamanan"],3,"Status sosial dan feodalisme berkaitan dengan tatanan masyarakat, yaitu bidang sosial-budaya."],
+["Apabila suatu undang-undang diduga bertentangan dengan UUD NRI Tahun 1945, akan dilakukan pengujian oleh…",["MPR","Presiden dan Wapres","DPR","MK","MA"],3,"Pasal 24C UUD 1945: Mahkamah Konstitusi menguji UU terhadap UUD. MA menguji peraturan di bawah UU terhadap UU."],
+["Hal yang menentukan tertib atau tidak tertibnya masyarakat dalam kehidupan berbangsa dan bernegara adalah…",["Sikap pemerintah","Kesadaran untuk disiplin diri","Peraturan perundang-undangan","Kebijakan pemerintah terkait masyarakat","Kemauan masyarakat melaksanakan peraturan"],4,"Peraturan yang baik baru menghasilkan ketertiban kalau masyarakat mau melaksanakannya.","Soal ini paling rawan beda kunci (B, C, atau E). Wajib dicek ke buku paket atau tanya guru."]
+];
+
+const L = "ABCDE", app = document.getElementById("app"), $ = id => document.getElementById(id);
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let S = null; // {mode, order, perm, ans, i, done}
+
+const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const save = () => store.set("pancasila-sesi", S);
+const answered = () => S.order.filter(q => S.ans[q] !== undefined).length;
+const correct = () => S.order.filter(q => S.ans[q] === BANK[q][2]).length;
+
+function start(mode, ids){
+  const rq = $("rq") ? $("rq").checked : false;
+  const ro = $("ro") ? $("ro").checked : false;
+  const order = ids ? ids.slice() : BANK.map((_,i)=>i);
+  if(rq) shuffle(order);
+  const perm = {};
+  order.forEach(q => perm[q] = ro ? shuffle([0,1,2,3,4]) : [0,1,2,3,4]);
+  S = {mode, order, perm, ans:{}, i:0, done:false};
+  save(); render(); scrollTo(0,0);
+}
+
+function header(){
+  const st = $("status");
+  if(!S){ st.hidden = true; $("prog").style.width = "0"; return; }
+  st.hidden = false;
+  st.textContent = S.done ? "Selesai" : answered()+"/"+S.order.length+" dijawab";
+  $("prog").style.width = (answered()/S.order.length*100)+"%";
+}
+
+function home(){
+  const saved = store.get("pancasila-sesi");
+  S = null; header();
+  const resume = saved && !saved.done && Object.keys(saved.ans).length;
+  app.innerHTML = `
+    <h1>Latihan ujian <em>Pancasila</em></h1>
+    <p class="lead">${BANK.length} soal tentang ideologi, nilai Pancasila, UUD NRI 1945, dan peraturan perundang-undangan. Pilih cara belajarmu.</p>
+    ${resume ? `<div class="card"><b>Ada latihan yang belum selesai</b> (${Object.keys(saved.ans).length}/${saved.order.length} dijawab)<div style="margin-top:10px"><button class="btn primary" id="resume">Lanjutkan</button></div></div>` : ""}
+    <div class="modes">
+      <button class="mode" data-m="one"><span class="num">1</span><b>Satu per satu</b><span>Jawab, langsung tahu benar atau salah beserta alasannya.</span></button>
+      <button class="mode" data-m="all"><span class="num">${BANK.length}</span><b>Semua sekaligus</b><span>Seperti Google Form. Kirim di akhir, lalu lihat nilai dan pembahasan.</span></button>
+    </div>
+    <div class="opts-row">
+      <label><input type="checkbox" id="rq"> Acak urutan soal</label>
+      <label><input type="checkbox" id="ro"> Acak pilihan jawaban</label>
+    </div>`;
+  app.querySelectorAll(".mode").forEach(b => b.onclick = () => start(b.dataset.m));
+  if(resume) $("resume").onclick = () => { S = saved; render(); };
+}
+
+function questionCard(q, n, reveal){
+  const [text, opts, key, why, note] = BANK[q], pick = S.ans[q];
+  const items = S.perm[q].map((o, pos) => {
+    let cls = "opt";
+    if(reveal){ if(o===key) cls+=" ok"; else if(o===pick) cls+=" no"; }
+    else if(o===pick) cls+=" sel";
+    const inner = `<span class="key">${L[pos]}</span><span>${opts[o]}${reveal&&o===pick?" <small>(jawabanmu)</small>":""}</span>`;
+    return S.mode==="all" && !reveal
+      ? `<label class="${cls}"><input type="radio" name="q${q}" data-q="${q}" value="${o}" ${o===pick?"checked":""}>${inner}</label>`
+      : `<button class="${cls}" data-q="${q}" data-o="${o}" ${reveal?"disabled":""}>${inner}</button>`;
+  }).join("");
+  let fb = "";
+  if(reveal){
+    const ok = pick===key, letter = L[S.perm[q].indexOf(key)];
+    const title = ok ? "Benar!" : pick===undefined ? `Belum dijawab. Jawaban: ${letter}` : `Salah. Jawaban yang benar: ${letter}`;
+    fb = `<div class="why ${ok?"":"bad"}" aria-live="polite"><strong>${title}</strong>${why}</div>`;
+    // huruf pada catatan merujuk urutan asli soal
+    if(note) fb += `<div class="warn"><b>Catatan${S.perm[q].some((o,i)=>o!==i)?" (huruf sesuai urutan asli)":""}:</b> ${note}</div>`;
+  }
+  return `<section class="card" id="c${q}"><div class="qno">Soal ${n} dari ${S.order.length}</div><p class="qtext">${text}</p>${items}${fb}</section>`;
+}
+
+function renderOne(){
+  const q = S.order[S.i], has = S.ans[q] !== undefined, last = S.i === S.order.length-1;
+  app.innerHTML = questionCard(q, S.i+1, has) + `
+    <div class="nav">
+      <button class="btn" id="prev" ${S.i===0?"disabled":""}>Sebelumnya</button>
+      ${last ? `<button class="btn primary" id="finish">Lihat hasil</button>` : `<button class="btn primary" id="next">Berikutnya</button>`}
+    </div>
+    <div class="card"><div class="grid">${S.order.map((x,i)=>{
+      const a=S.ans[x]; const c=a===undefined?"":a===BANK[x][2]?"ok":"no";
+      return `<button class="dot ${c} ${i===S.i?"cur":""}" data-i="${i}">${i+1}</button>`;}).join("")}</div>
+      <p style="margin-top:12px;font-size:.9rem;color:var(--muted)">Benar: ${correct()} · Salah: ${answered()-correct()}</p>
+      ${last?"":`<button class="btn block" id="finish" style="margin-top:12px">Akhiri latihan</button>`}
+    </div>`;
+  app.querySelectorAll("button.opt:not(:disabled)").forEach(b => b.onclick = () => { S.ans[q] = +b.dataset.o; save(); render(); });
+  app.querySelectorAll(".dot").forEach(b => b.onclick = () => go(+b.dataset.i));
+  if($("prev")) $("prev").onclick = () => go(S.i-1);
+  if($("next")) $("next").onclick = () => go(S.i+1);
+  $("finish").onclick = finish;
+}
+
+function go(i){ if(i<0||i>=S.order.length) return; S.i=i; save(); render(); scrollTo(0,0); }
+
+function renderAll(){
+  app.innerHTML = S.order.map((q,i)=>questionCard(q,i+1,false)).join("") + `<button class="btn primary block" id="finish">Kirim jawaban</button>`;
+  app.querySelectorAll("input[type=radio]").forEach(r => r.onchange = () => {
+    S.ans[+r.dataset.q] = +r.value; save(); header();
+    const card = $("c"+r.dataset.q); card.classList.remove("missed");
+    card.querySelectorAll(".opt").forEach(o => o.classList.toggle("sel", o.querySelector("input").checked));
+  });
+  $("finish").onclick = finish;
+}
+
+function finish(){
+  const empty = S.order.filter(q => S.ans[q] === undefined);
+  if(empty.length && !confirm(`Masih ada ${empty.length} soal belum dijawab. Tetap kirim?`)){
+    if(S.mode==="all"){ empty.forEach(q=>$("c"+q).classList.add("missed")); $("c"+empty[0]).scrollIntoView({behavior:"smooth",block:"center"}); }
+    else go(S.order.indexOf(empty[0]));
+    return;
+  }
+  S.done = true; save(); render(); scrollTo(0,0);
+}
+
+function renderResult(){
+  const n = S.order.length, c = correct(), score = Math.round(c/n*100);
+  const wrong = S.order.filter(q => S.ans[q] !== BANK[q][2]);
+  const msg = score>=90?"Mantap, sudah siap ujian!":score>=75?"Bagus. Rapikan sedikit lagi.":score>=50?"Lumayan. Pelajari soal yang salah.":"Tenang, baca pembahasannya lalu coba lagi.";
+  app.innerHTML = `
+    <div class="card score">
+      <div class="ring" style="--p:${score}"><div><b>${score}</b><small>dari 100</small></div></div>
+      <h2>${msg}</h2>
+      <p>Benar ${c} · Salah atau kosong ${n-c}</p>
+      <div class="actions">
+        ${wrong.length?`<button class="btn primary" id="retry">Ulangi ${wrong.length} soal salah</button>`:""}
+        <button class="btn" id="filter" ${wrong.length?"":"hidden"}>Tampilkan yang salah saja</button>
+        <button class="btn" id="back">Ke beranda</button>
+      </div>
+    </div>
+    <h2>Pembahasan</h2>
+    <div style="margin-top:12px">${S.order.map((q,i)=>questionCard(q,i+1,true)).join("")}</div>`;
+  const mode = S.mode;
+  if($("retry")) $("retry").onclick = () => start(mode, wrong);
+  let only = false;
+  $("filter").onclick = () => {
+    only = !only;
+    S.order.forEach(q => $("c"+q).hidden = only && S.ans[q]===BANK[q][2]);
+    $("filter").textContent = only ? "Tampilkan semua" : "Tampilkan yang salah saja";
+  };
+  $("back").onclick = home;
+}
+
+function render(){
+  header();
+  if(S.done) renderResult(); else if(S.mode==="one") renderOne(); else renderAll();
+}
+
+// keyboard: A-E / 1-5 untuk menjawab, panah untuk pindah (mode satu per satu)
+document.addEventListener("keydown", e => {
+  if(!S || S.done || S.mode!=="one" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if(k==="arrowright") return go(S.i+1);
+  if(k==="arrowleft") return go(S.i-1);
+  let p = "abcde".indexOf(k); if(p<0) p = "12345".indexOf(k);
+  const q = S.order[S.i];
+  if(k.length===1 && p>=0 && S.ans[q]===undefined){ S.ans[q]=S.perm[q][p]; save(); render(); }
+});
+
+$("home").onclick = home;
+function setTheme(t){ document.documentElement.dataset.theme = t; }
+setTheme(store.get("pancasila-tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+$("theme").onclick = () => { const t = document.documentElement.dataset.theme==="dark"?"light":"dark"; setTheme(t); store.set("pancasila-tema",t); };
+home();
+</script>
+</body>
+</html>
